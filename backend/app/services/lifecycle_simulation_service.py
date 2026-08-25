@@ -11,7 +11,7 @@ import joblib
 import numpy as np
 import pandas as pd
 
-from backend.app.ml.monthly_lifecycle import TRAJECTORIES, build_training_dataset
+from backend.app.ml.monthly_lifecycle import OUTCOMES, TRAJECTORIES, build_training_dataset
 from backend.app.ml.monthly_training import MODEL_ROOT
 from backend.app.services.lifecycle_retraining_service import retrain_lifecycle
 from backend.app.services.simulation_service import _shap_factors_for_model
@@ -62,6 +62,28 @@ def available_data_years() -> list[dict]:
             subset=["completion_year", "canonical_project_id"]
         ).drop_duplicates("canonical_project_id")
         counts = verified.groupby("completion_year").size().sort_index()
+        return [{"year": int(year), "completed_projects": int(count)} for year, count in counts.items()]
+
+    # Opening Model Simulation must not first build the full 77 MB snapshot
+    # training frame. That expensive operation belongs to retraining, not the
+    # catalogue request that renders the page. Completed outcomes are the
+    # already identity-audited, compact source of the selectable years.
+    if OUTCOMES.exists():
+        header = pd.read_csv(OUTCOMES, nrows=0)
+        project_column = "canonical_project_id" if "canonical_project_id" in header.columns else "project_id"
+        year_column = "completion_year" if "completion_year" in header.columns else "completion_date"
+        columns = [project_column, year_column]
+        if "identity_verified" in header.columns:
+            columns.append("identity_verified")
+        indexed = pd.read_csv(OUTCOMES, usecols=columns, low_memory=False)
+        if year_column == "completion_date":
+            indexed["completion_year"] = pd.to_datetime(indexed[year_column], errors="coerce").dt.year
+        else:
+            indexed["completion_year"] = pd.to_numeric(indexed[year_column], errors="coerce")
+        if "identity_verified" in indexed:
+            indexed = indexed[indexed["identity_verified"].fillna(False)]
+        unique_projects = indexed.dropna(subset=["completion_year", project_column]).drop_duplicates(project_column)
+        counts = unique_projects.groupby("completion_year").size().sort_index()
         return [{"year": int(year), "completed_projects": int(count)} for year, count in counts.items()]
 
     data = _dataset()
