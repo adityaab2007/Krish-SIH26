@@ -1,0 +1,366 @@
+{
+  "cost": {
+    "method": "tree_feature_importance",
+    "scope": "global_training_sample",
+    "features": [
+      {
+        "feature": "cost_escalation_percentage",
+        "importance": 0.199539
+      },
+      {
+        "feature": "expenditure_ratio",
+        "importance": 0.187402
+      },
+      {
+        "feature": "implementing_agency",
+        "importance": 0.184769
+      },
+      {
+        "feature": "elapsed_duration_days",
+        "importance": 0.086497
+      },
+      {
+        "feature": "planned_duration_days",
+        "importance": 0.054753
+      },
+      {
+        "feature": "sector",
+        "importance": 0.052587
+      },
+      {
+        "feature": "project_size_category",
+        "importance": 0.030986
+      },
+      {
+        "feature": "approved_cost_cr",
+        "importance": 0.027675
+      },
+      {
+        "feature": "revised_cost_cr",
+        "importance": 0.025276
+      },
+      {
+        "feature": "schedule_slippage_days",
+        "importance": 0.021369
+      },
+      {
+        "feature": "cumulative_expenditure_cr",
+        "importance": 0.020138
+      },
+      {
+        "feature": "expected_progress_percentage",
+        "importance": 0.01409
+      },
+      {
+        "feature": "duration_ratio",
+        "importance": 0.012056
+      },
+      {
+        "feature": "schedule_slippage_ratio",
+        "importance": 0.011968
+      },
+      {
+        "feature": "sector_average_delay",
+        "importance": 0.008695
+      },
+      {
+        "feature": "agency_average_delay",
+        "importance": 0.007659
+      },
+      {
+        "feature": "agency_average_cost_overrun",
+        "importance": 0.00754
+      },
+      {
+        "feature": "agency_delay_rate",
+        "importance": 0.006955
+      },
+      {
+        "feature": "agency_cost_overrun_rate",
+        "importance": 0.006775
+      },
+      {
+        "feature": "sector_average_cost_overrun",
+        "importance": 0.005794
+      },
+      {
+        "feature": "missingindicator_planned_duration_days",
+        "importance": 0.005093
+      },
+      {
+        "feature": "missingindicator_schedule_slippage_days",
+        "importance": 0.003882
+      },
+      {
+        "feature": "missingindicator_duration_ratio",
+        "importance": 0.003769
+      },
+      {
+        "feature": "missingindicator_expected_progress_percentage",
+        "importance": 0.003723
+      },
+      {
+        "feature": "missingindicator_schedule_slippage_ratio",
+        "importance": 0.003413
+      },
+      {
+        "feature": "missingindicator_cost_growth_velocity_3m",
+        "importance": 0.001652
+      },
+      {
+        "feature": "missingindicator_cost_growth_velocity_6m",
+        "importance": 0.00164
+      },
+      {
+        "feature": "missingindicator_cost_acceleration",
+        "importance": 0.001624
+      },
+      {
+        "feature": "cost_growth_velocity_6m",
+        "importance": 0.001308
+      },
+      {
+        "feature": "cost_growth_velocity_3m",
+        "importance": 0.000788
+      },
+      {
+        "feature": "cost_acceleration",
+        "importance": 0.00033
+      },
+      {
+        "feature": "missingindicator_cost_escalation_percentage",
+        "importance": 0.000157
+      },
+      {
+        "feature": "missingindicator_revised_cost_cr",
+        "importance": 9.8e-05
+      },
+      {
+        "feature": "missingindicator_sector_average_delay",
+        "importance": 0.0
+      },
+      {
+        "feature": "missingindicator_agency_average_delay",
+        "importance": 0.0
+      },
+      {
+        "feature": "sector_delay_rate",
+        "importance": 0.0
+      },
+      {
+        "feature": "sector_cost_overrun_rate",
+        "importance": 0.0
+      },
+      {
+        "feature": "missingindicator_sector_average_cost_overrun",
+        "importance": 0.0
+      },
+      {
+        "feature": "missingindicator_expenditure_ratio",
+        "importance": 0.0
+      },
+      {
+        "feature": "missingindicator_sector_delay_rate",
+        "importance": 0.0
+      },
+      {
+        "feature": "missingindicator_sector_cost_overrun_rate",
+        "importance": 0.0
+      },
+      {
+        "feature": "missingindicator_agency_average_cost_overrun",
+        "importance": 0.0
+      },
+      {
+        "feature": "missingindicator_agency_delay_rate",
+        "importance": 0.0
+      },
+      {
+        "feature": "missingindicator_agency_cost_overrun_rate",
+        "importance": 0.0
+      }
+    ]
+  },
+  "delay": {
+    "method": "tree_feature_importance",
+    "scope": "global_training_sample",
+    "features": [
+      {
+        "feature": "schedule_slippage_days",
+        "importance": 0.280678
+      },
+      {
+        "feature": "elapsed_duration_days",
+        "importance": 0.230568
+      },
+      {
+        "feature": "implementing_agency",
+        "importance": 0.0968
+      },
+      {
+        "feature": "duration_ratio",
+        "importance": 0.087015
+      },
+      {
+        "feature": "planned_duration_days",
+        "importance": 0.055923
+      },
+      {
+        "feature": "expected_progress_percentage",
+        "importance": 0.054639
+      },
+      {
+        "feature": "sector",
+        "importance": 0.035084
+      },
+      {
+        "feature": "schedule_slippage_ratio",
+        "importance": 0.023049
+      },
+      {
+        "feature": "cost_escalation_percentage",
+        "importance": 0.02292
+      },
+      {
+        "feature": "expenditure_ratio",
+        "importance": 0.017855
+      },
+      {
+        "feature": "project_size_category",
+        "importance": 0.012128
+      },
+      {
+        "feature": "approved_cost_cr",
+        "importance": 0.011733
+      },
+      {
+        "feature": "revised_cost_cr",
+        "importance": 0.009458
+      },
+      {
+        "feature": "sector_average_delay",
+        "importance": 0.00692
+      },
+      {
+        "feature": "cumulative_expenditure_cr",
+        "importance": 0.006681
+      },
+      {
+        "feature": "agency_average_delay",
+        "importance": 0.005674
+      },
+      {
+        "feature": "agency_delay_rate",
+        "importance": 0.00562
+      },
+      {
+        "feature": "missingindicator_planned_duration_days",
+        "importance": 0.0051
+      },
+      {
+        "feature": "agency_average_cost_overrun",
+        "importance": 0.004661
+      },
+      {
+        "feature": "missingindicator_schedule_slippage_days",
+        "importance": 0.004288
+      },
+      {
+        "feature": "sector_average_cost_overrun",
+        "importance": 0.004202
+      },
+      {
+        "feature": "missingindicator_schedule_slippage_ratio",
+        "importance": 0.004124
+      },
+      {
+        "feature": "agency_cost_overrun_rate",
+        "importance": 0.004045
+      },
+      {
+        "feature": "missingindicator_duration_ratio",
+        "importance": 0.003843
+      },
+      {
+        "feature": "missingindicator_expected_progress_percentage",
+        "importance": 0.003307
+      },
+      {
+        "feature": "missingindicator_cost_growth_velocity_3m",
+        "importance": 0.001078
+      },
+      {
+        "feature": "missingindicator_cost_growth_velocity_6m",
+        "importance": 0.001009
+      },
+      {
+        "feature": "missingindicator_cost_acceleration",
+        "importance": 0.000988
+      },
+      {
+        "feature": "cost_growth_velocity_6m",
+        "importance": 0.0003
+      },
+      {
+        "feature": "cost_acceleration",
+        "importance": 9.9e-05
+      },
+      {
+        "feature": "cost_growth_velocity_3m",
+        "importance": 8.1e-05
+      },
+      {
+        "feature": "missingindicator_cost_escalation_percentage",
+        "importance": 6.2e-05
+      },
+      {
+        "feature": "missingindicator_revised_cost_cr",
+        "importance": 5.7e-05
+      },
+      {
+        "feature": "missingindicator_agency_cost_overrun_rate",
+        "importance": 7e-06
+      },
+      {
+        "feature": "missingindicator_sector_delay_rate",
+        "importance": 1e-06
+      },
+      {
+        "feature": "missingindicator_sector_average_delay",
+        "importance": 1e-06
+      },
+      {
+        "feature": "missingindicator_sector_average_cost_overrun",
+        "importance": 1e-06
+      },
+      {
+        "feature": "missingindicator_agency_average_delay",
+        "importance": 1e-06
+      },
+      {
+        "feature": "missingindicator_agency_delay_rate",
+        "importance": 0.0
+      },
+      {
+        "feature": "sector_delay_rate",
+        "importance": 0.0
+      },
+      {
+        "feature": "sector_cost_overrun_rate",
+        "importance": 0.0
+      },
+      {
+        "feature": "missingindicator_expenditure_ratio",
+        "importance": 0.0
+      },
+      {
+        "feature": "missingindicator_sector_cost_overrun_rate",
+        "importance": 0.0
+      },
+      {
+        "feature": "missingindicator_agency_average_cost_overrun",
+        "importance": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,415 @@
+{
+  "lifecycle_metrics": {
+    "cost": {
+      "MAE": 27.625,
+      "RMSE": 59.974,
+      "R2": 0.3722,
+      "MAPE": 146.639,
+      "rows": 11546,
+      "unique_projects": 728
+    },
+    "delay": {
+      "MAE": 541.159,
+      "RMSE": 749.874,
+      "R2": 0.4907,
+      "MAPE": 65.28,
+      "rows": 11546,
+      "unique_projects": 728
+    },
+    "risk": {
+      "accuracy": 0.5971,
+      "macro_precision": 0.426,
+      "macro_recall": 0.4868,
+      "macro_f1": 0.4419,
+      "confusion_matrix": [
+        [
+          29.5116,
+          4.5528,
+          10.8581,
+          3.9817
+        ],
+        [
+          11.5065,
+          27.5167,
+          18.3143,
+          11.9958
+        ],
+        [
+          10.8012,
+          32.2414,
+          26.4893,
+          36.689
+        ],
+        [
+          21.2534,
+          64.9375,
+          66.1542,
+          351.1965
+        ]
+      ],
+      "labels": [
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "CRITICAL"
+      ]
+    }
+  },
+  "lifecycle_stage_metrics": {
+    "early": {
+      "available": true,
+      "cost": {
+        "MAE": 36.001,
+        "RMSE": 48.481,
+        "R2": -0.2036,
+        "MAPE": 186.527,
+        "rows": 197,
+        "unique_projects": 102
+      },
+      "delay": {
+        "MAE": 527.212,
+        "RMSE": 773.215,
+        "R2": 0.1168,
+        "MAPE": 67.938,
+        "rows": 197,
+        "unique_projects": 102
+      },
+      "risk": {
+        "accuracy": 0.2373,
+        "macro_precision": 0.3446,
+        "macro_recall": 0.2349,
+        "macro_f1": 0.1369,
+        "confusion_matrix": [
+          [
+            2.5703,
+            0.5397,
+            0.0,
+            0.0
+          ],
+          [
+            1.3551,
+            0.1818,
+            0.1429,
+            0.0
+          ],
+          [
+            1.3222,
+            1.1736,
+            0.0,
+            0.0
+          ],
+          [
+            2.6027,
+            1.6712,
+            0.1032,
+            0.0208
+          ]
+        ],
+        "labels": [
+          "LOW",
+          "MEDIUM",
+          "HIGH",
+          "CRITICAL"
+        ]
+      }
+    },
+    "mid": {
+      "available": true,
+      "cost": {
+        "MAE": 31.354,
+        "RMSE": 46.767,
+        "R2": -0.0497,
+        "MAPE": 217.537,
+        "rows": 726,
+        "unique_projects": 260
+      },
+      "delay": {
+        "MAE": 549.337,
+        "RMSE": 750.034,
+        "R2": 0.0917,
+        "MAPE": 107.515,
+        "rows": 726,
+        "unique_projects": 260
+      },
+      "risk": {
+        "accuracy": 0.3507,
+        "macro_precision": 0.2292,
+        "macro_recall": 0.2742,
+        "macro_f1": 0.2055,
+        "confusion_matrix": [
+          [
+            16.2756,
+            1.4242,
+            3.6303,
+            0.6286
+          ],
+          [
+            2.0874,
+            1.2237,
+            0.2193,
+            0.4762
+          ],
+          [
+            4.4532,
+            3.8875,
+            0.2338,
+            0.0
+          ],
+          [
+            8.6038,
+            7.6375,
+            0.5014,
+            0.391
+          ]
+        ],
+        "labels": [
+          "LOW",
+          "MEDIUM",
+          "HIGH",
+          "CRITICAL"
+        ]
+      }
+    },
+    "late": {
+      "available": true,
+      "cost": {
+        "MAE": 32.056,
+        "RMSE": 87.682,
+        "R2": 0.0259,
+        "MAPE": 183.164,
+        "rows": 1204,
+        "unique_projects": 389
+      },
+      "delay": {
+        "MAE": 548.622,
+        "RMSE": 781.216,
+        "R2": 0.0015,
+        "MAPE": 114.865,
+        "rows": 1204,
+        "unique_projects": 389
+      },
+      "risk": {
+        "accuracy": 0.2039,
+        "macro_precision": 0.2811,
+        "macro_recall": 0.2597,
+        "macro_f1": 0.2027,
+        "confusion_matrix": [
+          [
+            7.3673,
+            0.7768,
+            4.8605,
+            0.9989
+          ],
+          [
+            5.8005,
+            3.2711,
+            1.6708,
+            0.6429
+          ],
+          [
+            3.962,
+            7.7487,
+            2.0194,
+            0.4934
+          ],
+          [
+            8.0061,
+            19.9241,
+            6.9152,
+            3.1732
+          ]
+        ],
+        "labels": [
+          "LOW",
+          "MEDIUM",
+          "HIGH",
+          "CRITICAL"
+        ]
+      }
+    },
+    "very_late": {
+      "available": true,
+      "cost": {
+        "MAE": 23.863,
+        "RMSE": 52.159,
+        "R2": 0.4387,
+        "MAPE": 132.151,
+        "rows": 8547,
+        "unique_projects": 685
+      },
+      "delay": {
+        "MAE": 534.681,
+        "RMSE": 736.191,
+        "R2": 0.5222,
+        "MAPE": 54.206,
+        "rows": 8547,
+        "unique_projects": 685
+      },
+      "risk": {
+        "accuracy": 0.7026,
+        "macro_precision": 0.4488,
+        "macro_recall": 0.4569,
+        "macro_f1": 0.4509,
+        "confusion_matrix": [
+          [
+            3.2984,
+            1.7818,
+            2.0339,
+            2.2027
+          ],
+          [
+            2.2635,
+            15.421,
+            15.6862,
+            10.5435
+          ],
+          [
+            1.0638,
+            11.3307,
+            21.3173,
+            35.7783
+          ],
+          [
+            2.0157,
+            22.0758,
+            51.2618,
+            333.2899
+          ]
+        ],
+        "labels": [
+          "LOW",
+          "MEDIUM",
+          "HIGH",
+          "CRITICAL"
+        ]
+      }
+    }
+  },
+  "balanced_stage_summary": {
+    "available": true,
+    "policy": "macro-average across lifecycle stages so very-late snapshots cannot dominate the headline diagnostic",
+    "cost_mae": 30.8185,
+    "delay_mae": 539.963,
+    "risk_macro_f1": 0.249,
+    "early_warning": {
+      "early": {
+        "available": true,
+        "cost": {
+          "MAE": 36.001,
+          "RMSE": 48.481,
+          "R2": -0.2036,
+          "MAPE": 186.527,
+          "rows": 197,
+          "unique_projects": 102
+        },
+        "delay": {
+          "MAE": 527.212,
+          "RMSE": 773.215,
+          "R2": 0.1168,
+          "MAPE": 67.938,
+          "rows": 197,
+          "unique_projects": 102
+        },
+        "risk": {
+          "accuracy": 0.2373,
+          "macro_precision": 0.3446,
+          "macro_recall": 0.2349,
+          "macro_f1": 0.1369,
+          "confusion_matrix": [
+            [
+              2.5703,
+              0.5397,
+              0.0,
+              0.0
+            ],
+            [
+              1.3551,
+              0.1818,
+              0.1429,
+              0.0
+            ],
+            [
+              1.3222,
+              1.1736,
+              0.0,
+              0.0
+            ],
+            [
+              2.6027,
+              1.6712,
+              0.1032,
+              0.0208
+            ]
+          ],
+          "labels": [
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "CRITICAL"
+          ]
+        }
+      },
+      "mid": {
+        "available": true,
+        "cost": {
+          "MAE": 31.354,
+          "RMSE": 46.767,
+          "R2": -0.0497,
+          "MAPE": 217.537,
+          "rows": 726,
+          "unique_projects": 260
+        },
+        "delay": {
+          "MAE": 549.337,
+          "RMSE": 750.034,
+          "R2": 0.0917,
+          "MAPE": 107.515,
+          "rows": 726,
+          "unique_projects": 260
+        },
+        "risk": {
+          "accuracy": 0.3507,
+          "macro_precision": 0.2292,
+          "macro_recall": 0.2742,
+          "macro_f1": 0.2055,
+          "confusion_matrix": [
+            [
+              16.2756,
+              1.4242,
+              3.6303,
+              0.6286
+            ],
+            [
+              2.0874,
+              1.2237,
+              0.2193,
+              0.4762
+            ],
+            [
+              4.4532,
+              3.8875,
+              0.2338,
+              0.0
+            ],
+            [
+              8.6038,
+              7.6375,
+              0.5014,
+              0.391
+            ]
+          ],
+          "labels": [
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "CRITICAL"
+          ]
+        }
+      }
+    }
+  },
+  "selected_algorithms": {
+    "cost": "extra_trees",
+    "delay": "extra_trees"
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "run_id": "bcd8fd2d67264ba9a553576d0a94bc83",
+  "source_commit": "be2e829fff1011b03f3ffadf74279d40405cec86",
+  "dataset_fingerprint": "90e17c0ae701474f6fc105b152e5db3a4cb32eecb927951a339c87cfe598228e",
+  "training_fingerprint": "74e9b055a58b83fb5a0d04f67be801ac46bc71ef46eef5ef6530cc2c61b36488",
+  "common_test_fingerprint": "f2caf416943035651051d0fe86106866697df133dff8d0e96eb9e565f9fff893",
+  "feature_schema_fingerprint": "6acf0bc322ddcf3bf1bf75347cd1d6a144e57979f95f8a009633a60cb6ce1fc4",
+  "training_period": [
+    2001,
+    2019
+  ],
+  "test_period": [
+    2022,
+    2025
+  ],
+  "training_project_count": 1348,
+  "training_snapshot_count": 16169,
+  "test_project_count": 728,
+  "test_snapshot_count": 11546,
+  "features_used": [
+    "approved_cost_cr",
+    "sector_average_delay",
+    "sector_average_cost_overrun",
+    "sector",
+    "project_size_category",
+    "cumulative_expenditure_cr",
+    "expenditure_ratio",
+    "schedule_slippage_days",
+    "schedule_slippage_ratio",
+    "elapsed_duration_days",
+    "planned_duration_days",
+    "duration_ratio",
+    "expected_progress_percentage",
+    "revised_cost_cr",
+    "cost_escalation_percentage",
+    "implementing_agency",
+    "cost_growth_velocity_3m",
+    "cost_growth_velocity_6m",
+    "cost_acceleration",
+    "sector_delay_rate",
+    "sector_cost_overrun_rate",
+    "agency_average_delay",
+    "agency_average_cost_overrun",
+    "agency_delay_rate",
+    "agency_cost_overrun_rate"
+  ],
+  "feature_count": 25,
+  "selected_cost_algorithm": "extra_trees",
+  "selected_delay_algorithm": "extra_trees",
+  "risk_algorithm": "random_forest_classifier",
+  "random_seeds": {
+    "cost": 26519,
+    "delay": 26520,
+    "risk": 26521
+  },
+  "sample_weighting_policy": "quarterly last-observation sampling; per-project weights sum exactly to one",
+  "as_of_leakage_policy": "same-snapshot direct features, strictly earlier project trajectories and completion_date < snapshot_date priors",
+  "as_of_invariants": {
+    "training": {
+      "rows_checked": 16169,
+      "post_or_at_completion_rows": 0,
+      "unverified_identity_rows": 0,
+      "passed": true,
+      "rules": [
+        "every supervised snapshot must precede the linked completion date",
+        "every supervised row must have an identity-verified completed outcome",
+        "current snapshot plus strictly earlier snapshots for the same canonical project",
+        "completed projects with completion_date strictly earlier than the current snapshot_date"
+      ]
+    },
+    "test": {
+      "rows_checked": 11546,
+      "post_or_at_completion_rows": 0,
+      "unverified_identity_rows": 0,
+      "passed": true,
+      "rules": [
+        "every supervised snapshot must precede the linked completion date",
+        "every supervised row must have an identity-verified completed outcome",
+        "current snapshot plus strictly earlier snapshots for the same canonical project",
+        "completed projects with completion_date strictly earlier than the current snapshot_date"
+      ]
+    }
+  },
+  "identity_rows": 195934,
+  "internal_algorithm_comparisons": {
+    "cost": [
+      {
+        "algorithm": "lightgbm",
+        "MAE": 45.892,
+        "RMSE": 81.749,
+        "R2": 0.3707,
+        "MAPE": 221.424,
+        "rows": 2259,
+        "unique_projects": 151
+      },
+      {
+        "algorithm": "xgboost",
+        "MAE": 50.927,
+        "RMSE": 91.098,
+        "R2": 0.2185,
+        "MAPE": 247.443,
+        "rows": 2259,
+        "unique_projects": 151
+      },
+      {
+        "algorithm": "extra_trees",
+        "MAE": 43.241,
+        "RMSE": 81.182,
+        "R2": 0.3793,
+        "MAPE": 201.64,
+        "rows": 2259,
+        "unique_projects": 151
+      }
+    ],
+    "delay": [
+      {
+        "algorithm": "lightgbm",
+        "MAE": 540.896,
+        "RMSE": 841.367,
+        "R2": 0.7071,
+        "MAPE": 53.044,
+        "rows": 2259,
+        "unique_projects": 151
+      },
+      {
+        "algorithm": "xgboost",
+        "MAE": 551.707,
+        "RMSE": 847.426,
+        "R2": 0.7029,
+        "MAPE": 56.396,
+        "rows": 2259,
+        "unique_projects": 151
+      },
+      {
+        "algorithm": "extra_trees",
+        "MAE": 532.655,
+        "RMSE": 867.969,
+        "R2": 0.6883,
+        "MAPE": 63.011,
+        "rows": 2259,
+        "unique_projects": 151
+      }
+    ]
+  },
+  "created_at": "2026-08-25T19:58:22.401419+00:00"
+}

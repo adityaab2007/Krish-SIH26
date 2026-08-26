@@ -1,0 +1,1909 @@
+{
+  "experiment": "experiment_5_common_holdout",
+  "question": "Does adding 2020\u20132021 training data improve 2022\u20132025 predictions?",
+  "model_a": {
+    "label": "2001_2019",
+    "metadata": {
+      "run_id": "bcd8fd2d67264ba9a553576d0a94bc83",
+      "source_commit": "be2e829fff1011b03f3ffadf74279d40405cec86",
+      "dataset_fingerprint": "90e17c0ae701474f6fc105b152e5db3a4cb32eecb927951a339c87cfe598228e",
+      "training_fingerprint": "74e9b055a58b83fb5a0d04f67be801ac46bc71ef46eef5ef6530cc2c61b36488",
+      "common_test_fingerprint": "f2caf416943035651051d0fe86106866697df133dff8d0e96eb9e565f9fff893",
+      "feature_schema_fingerprint": "6acf0bc322ddcf3bf1bf75347cd1d6a144e57979f95f8a009633a60cb6ce1fc4",
+      "training_period": [
+        2001,
+        2019
+      ],
+      "test_period": [
+        2022,
+        2025
+      ],
+      "training_project_count": 1348,
+      "training_snapshot_count": 16169,
+      "test_project_count": 728,
+      "test_snapshot_count": 11546,
+      "features_used": [
+        "approved_cost_cr",
+        "sector_average_delay",
+        "sector_average_cost_overrun",
+        "sector",
+        "project_size_category",
+        "cumulative_expenditure_cr",
+        "expenditure_ratio",
+        "schedule_slippage_days",
+        "schedule_slippage_ratio",
+        "elapsed_duration_days",
+        "planned_duration_days",
+        "duration_ratio",
+        "expected_progress_percentage",
+        "revised_cost_cr",
+        "cost_escalation_percentage",
+        "implementing_agency",
+        "cost_growth_velocity_3m",
+        "cost_growth_velocity_6m",
+        "cost_acceleration",
+        "sector_delay_rate",
+        "sector_cost_overrun_rate",
+        "agency_average_delay",
+        "agency_average_cost_overrun",
+        "agency_delay_rate",
+        "agency_cost_overrun_rate"
+      ],
+      "feature_count": 25,
+      "selected_cost_algorithm": "extra_trees",
+      "selected_delay_algorithm": "extra_trees",
+      "risk_algorithm": "random_forest_classifier",
+      "random_seeds": {
+        "cost": 26519,
+        "delay": 26520,
+        "risk": 26521
+      },
+      "sample_weighting_policy": "quarterly last-observation sampling; per-project weights sum exactly to one",
+      "as_of_leakage_policy": "same-snapshot direct features, strictly earlier project trajectories and completion_date < snapshot_date priors",
+      "as_of_invariants": {
+        "training": {
+          "rows_checked": 16169,
+          "post_or_at_completion_rows": 0,
+          "unverified_identity_rows": 0,
+          "passed": true,
+          "rules": [
+            "every supervised snapshot must precede the linked completion date",
+            "every supervised row must have an identity-verified completed outcome",
+            "current snapshot plus strictly earlier snapshots for the same canonical project",
+            "completed projects with completion_date strictly earlier than the current snapshot_date"
+          ]
+        },
+        "test": {
+          "rows_checked": 11546,
+          "post_or_at_completion_rows": 0,
+          "unverified_identity_rows": 0,
+          "passed": true,
+          "rules": [
+            "every supervised snapshot must precede the linked completion date",
+            "every supervised row must have an identity-verified completed outcome",
+            "current snapshot plus strictly earlier snapshots for the same canonical project",
+            "completed projects with completion_date strictly earlier than the current snapshot_date"
+          ]
+        }
+      },
+      "identity_rows": 195934,
+      "internal_algorithm_comparisons": {
+        "cost": [
+          {
+            "algorithm": "lightgbm",
+            "MAE": 45.892,
+            "RMSE": 81.749,
+            "R2": 0.3707,
+            "MAPE": 221.424,
+            "rows": 2259,
+            "unique_projects": 151
+          },
+          {
+            "algorithm": "xgboost",
+            "MAE": 50.927,
+            "RMSE": 91.098,
+            "R2": 0.2185,
+            "MAPE": 247.443,
+            "rows": 2259,
+            "unique_projects": 151
+          },
+          {
+            "algorithm": "extra_trees",
+            "MAE": 43.241,
+            "RMSE": 81.182,
+            "R2": 0.3793,
+            "MAPE": 201.64,
+            "rows": 2259,
+            "unique_projects": 151
+          }
+        ],
+        "delay": [
+          {
+            "algorithm": "lightgbm",
+            "MAE": 540.896,
+            "RMSE": 841.367,
+            "R2": 0.7071,
+            "MAPE": 53.044,
+            "rows": 2259,
+            "unique_projects": 151
+          },
+          {
+            "algorithm": "xgboost",
+            "MAE": 551.707,
+            "RMSE": 847.426,
+            "R2": 0.7029,
+            "MAPE": 56.396,
+            "rows": 2259,
+            "unique_projects": 151
+          },
+          {
+            "algorithm": "extra_trees",
+            "MAE": 532.655,
+            "RMSE": 867.969,
+            "R2": 0.6883,
+            "MAPE": 63.011,
+            "rows": 2259,
+            "unique_projects": 151
+          }
+        ]
+      },
+      "created_at": "2026-08-25T19:58:22.401419+00:00"
+    },
+    "lifecycle_metrics": {
+      "cost": {
+        "MAE": 30.646,
+        "RMSE": 64.417,
+        "R2": 0.2758,
+        "MAPE": 175.743,
+        "rows": 11546,
+        "unique_projects": 728
+      },
+      "delay": {
+        "MAE": 577.924,
+        "RMSE": 801.778,
+        "R2": 0.4178,
+        "MAPE": 59.987,
+        "rows": 11546,
+        "unique_projects": 728
+      },
+      "risk": {
+        "accuracy": 0.5725,
+        "macro_precision": 0.4197,
+        "macro_recall": 0.549,
+        "macro_f1": 0.4393,
+        "confusion_matrix": [
+          [
+            42.094,
+            4.0919,
+            0.661,
+            2.0572
+          ],
+          [
+            15.129,
+            34.1959,
+            11.2555,
+            8.7529
+          ],
+          [
+            21.7144,
+            28.4665,
+            22.299,
+            33.7411
+          ],
+          [
+            49.1201,
+            71.6847,
+            64.519,
+            318.2177
+          ]
+        ],
+        "labels": [
+          "LOW",
+          "MEDIUM",
+          "HIGH",
+          "CRITICAL"
+        ]
+      }
+    },
+    "lifecycle_stage_metrics": {
+      "early": {
+        "available": true,
+        "cost": {
+          "MAE": 38.075,
+          "RMSE": 51.416,
+          "R2": -0.3537,
+          "MAPE": 243.556,
+          "rows": 197,
+          "unique_projects": 102
+        },
+        "delay": {
+          "MAE": 590.412,
+          "RMSE": 829.58,
+          "R2": -0.0167,
+          "MAPE": 74.05,
+          "rows": 197,
+          "unique_projects": 102
+        },
+        "risk": {
+          "accuracy": 0.268,
+          "macro_precision": 0.3236,
+          "macro_recall": 0.2512,
+          "macro_f1": 0.1161,
+          "confusion_matrix": [
+            [
+              3.11,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.5369,
+              0.0,
+              0.1429,
+              0.0
+            ],
+            [
+              2.3369,
+              0.1588,
+              0.0,
+              0.0
+            ],
+            [
+              3.5752,
+              0.6009,
+              0.201,
+              0.0208
+            ]
+          ],
+          "labels": [
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "CRITICAL"
+          ]
+        }
+      },
+      "mid": {
+        "available": true,
+        "cost": {
+          "MAE": 36.237,
+          "RMSE": 51.982,
+          "R2": -0.2968,
+          "MAPE": 274.711,
+          "rows": 726,
+          "unique_projects": 260
+        },
+        "delay": {
+          "MAE": 536.801,
+          "RMSE": 770.116,
+          "R2": 0.0424,
+          "MAPE": 97.893,
+          "rows": 726,
+          "unique_projects": 260
+        },
+        "risk": {
+          "accuracy": 0.4379,
+          "macro_precision": 0.4043,
+          "macro_recall": 0.2768,
+          "macro_f1": 0.1936,
+          "confusion_matrix": [
+            [
+              21.9587,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              3.0304,
+              0.3333,
+              0.6429,
+              0.0
+            ],
+            [
+              7.2134,
+              1.2843,
+              0.0769,
+              0.0
+            ],
+            [
+              12.561,
+              3.8652,
+              0.4465,
+              0.2609
+            ]
+          ],
+          "labels": [
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "CRITICAL"
+          ]
+        }
+      },
+      "late": {
+        "available": true,
+        "cost": {
+          "MAE": 35.289,
+          "RMSE": 89.64,
+          "R2": -0.0181,
+          "MAPE": 227.756,
+          "rows": 1204,
+          "unique_projects": 389
+        },
+        "delay": {
+          "MAE": 603.172,
+          "RMSE": 837.94,
+          "R2": -0.1488,
+          "MAPE": 100.266,
+          "rows": 1204,
+          "unique_projects": 389
+        },
+        "risk": {
+          "accuracy": 0.2384,
+          "macro_precision": 0.2965,
+          "macro_recall": 0.3281,
+          "macro_f1": 0.1897,
+          "confusion_matrix": [
+            [
+              12.3651,
+              0.8778,
+              0.3667,
+              0.3939
+            ],
+            [
+              6.5948,
+              4.0835,
+              0.707,
+              0.0
+            ],
+            [
+              9.1833,
+              4.108,
+              0.3791,
+              0.5531
+            ],
+            [
+              21.2523,
+              13.1685,
+              1.9165,
+              1.6813
+            ]
+          ],
+          "labels": [
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "CRITICAL"
+          ]
+        }
+      },
+      "very_late": {
+        "available": true,
+        "cost": {
+          "MAE": 25.428,
+          "RMSE": 55.707,
+          "R2": 0.3597,
+          "MAPE": 143.445,
+          "rows": 8547,
+          "unique_projects": 685
+        },
+        "delay": {
+          "MAE": 568.801,
+          "RMSE": 785.673,
+          "R2": 0.4558,
+          "MAPE": 51.194,
+          "rows": 8547,
+          "unique_projects": 685
+        },
+        "risk": {
+          "accuracy": 0.6655,
+          "macro_precision": 0.402,
+          "macro_recall": 0.5054,
+          "macro_f1": 0.4306,
+          "confusion_matrix": [
+            [
+              4.4784,
+              3.1232,
+              0.1429,
+              1.5723
+            ],
+            [
+              3.9669,
+              22.4552,
+              8.739,
+              8.7529
+            ],
+            [
+              2.3904,
+              14.9727,
+              19.257,
+              32.87
+            ],
+            [
+              11.0315,
+              36.6983,
+              53.4964,
+              307.4171
+            ]
+          ],
+          "labels": [
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "CRITICAL"
+          ]
+        }
+      }
+    },
+    "balanced_stage_summary": {
+      "available": true,
+      "policy": "macro-average across lifecycle stages so very-late snapshots cannot dominate the headline diagnostic",
+      "cost_mae": 33.7573,
+      "delay_mae": 574.7965,
+      "risk_macro_f1": 0.2325,
+      "early_warning": {
+        "early": {
+          "available": true,
+          "cost": {
+            "MAE": 38.075,
+            "RMSE": 51.416,
+            "R2": -0.3537,
+            "MAPE": 243.556,
+            "rows": 197,
+            "unique_projects": 102
+          },
+          "delay": {
+            "MAE": 590.412,
+            "RMSE": 829.58,
+            "R2": -0.0167,
+            "MAPE": 74.05,
+            "rows": 197,
+            "unique_projects": 102
+          },
+          "risk": {
+            "accuracy": 0.268,
+            "macro_precision": 0.3236,
+            "macro_recall": 0.2512,
+            "macro_f1": 0.1161,
+            "confusion_matrix": [
+              [
+                3.11,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                1.5369,
+                0.0,
+                0.1429,
+                0.0
+              ],
+              [
+                2.3369,
+                0.1588,
+                0.0,
+                0.0
+              ],
+              [
+                3.5752,
+                0.6009,
+                0.201,
+                0.0208
+              ]
+            ],
+            "labels": [
+              "LOW",
+              "MEDIUM",
+              "HIGH",
+              "CRITICAL"
+            ]
+          }
+        },
+        "mid": {
+          "available": true,
+          "cost": {
+            "MAE": 36.237,
+            "RMSE": 51.982,
+            "R2": -0.2968,
+            "MAPE": 274.711,
+            "rows": 726,
+            "unique_projects": 260
+          },
+          "delay": {
+            "MAE": 536.801,
+            "RMSE": 770.116,
+            "R2": 0.0424,
+            "MAPE": 97.893,
+            "rows": 726,
+            "unique_projects": 260
+          },
+          "risk": {
+            "accuracy": 0.4379,
+            "macro_precision": 0.4043,
+            "macro_recall": 0.2768,
+            "macro_f1": 0.1936,
+            "confusion_matrix": [
+              [
+                21.9587,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                3.0304,
+                0.3333,
+                0.6429,
+                0.0
+              ],
+              [
+                7.2134,
+                1.2843,
+                0.0769,
+                0.0
+              ],
+              [
+                12.561,
+                3.8652,
+                0.4465,
+                0.2609
+              ]
+            ],
+            "labels": [
+              "LOW",
+              "MEDIUM",
+              "HIGH",
+              "CRITICAL"
+            ]
+          }
+        }
+      }
+    },
+    "feature_importance": {
+      "cost": {
+        "method": "tree_feature_importance",
+        "scope": "global_training_sample",
+        "features": [
+          {
+            "feature": "cost_escalation_percentage",
+            "importance": 0.206506
+          },
+          {
+            "feature": "expenditure_ratio",
+            "importance": 0.194173
+          },
+          {
+            "feature": "implementing_agency",
+            "importance": 0.173274
+          },
+          {
+            "feature": "elapsed_duration_days",
+            "importance": 0.078367
+          },
+          {
+            "feature": "sector",
+            "importance": 0.054873
+          },
+          {
+            "feature": "planned_duration_days",
+            "importance": 0.049522
+          },
+          {
+            "feature": "project_size_category",
+            "importance": 0.033503
+          },
+          {
+            "feature": "approved_cost_cr",
+            "importance": 0.027015
+          },
+          {
+            "feature": "revised_cost_cr",
+            "importance": 0.024955
+          },
+          {
+            "feature": "schedule_slippage_days",
+            "importance": 0.021792
+          },
+          {
+            "feature": "cumulative_expenditure_cr",
+            "importance": 0.020987
+          },
+          {
+            "feature": "expected_progress_percentage",
+            "importance": 0.01653
+          },
+          {
+            "feature": "schedule_slippage_ratio",
+            "importance": 0.014054
+          },
+          {
+            "feature": "duration_ratio",
+            "importance": 0.012601
+          },
+          {
+            "feature": "sector_average_delay",
+            "importance": 0.00945
+          },
+          {
+            "feature": "agency_delay_rate",
+            "importance": 0.008664
+          },
+          {
+            "feature": "agency_average_delay",
+            "importance": 0.008121
+          },
+          {
+            "feature": "agency_average_cost_overrun",
+            "importance": 0.007791
+          },
+          {
+            "feature": "agency_cost_overrun_rate",
+            "importance": 0.007656
+          },
+          {
+            "feature": "sector_average_cost_overrun",
+            "importance": 0.006088
+          },
+          {
+            "feature": "missingindicator_duration_ratio",
+            "importance": 0.003578
+          },
+          {
+            "feature": "missingindicator_planned_duration_days",
+            "importance": 0.003569
+          },
+          {
+            "feature": "missingindicator_schedule_slippage_ratio",
+            "importance": 0.003166
+          },
+          {
+            "feature": "missingindicator_schedule_slippage_days",
+            "importance": 0.003027
+          },
+          {
+            "feature": "missingindicator_expected_progress_percentage",
+            "importance": 0.003021
+          },
+          {
+            "feature": "missingindicator_cost_growth_velocity_3m",
+            "importance": 0.001845
+          },
+          {
+            "feature": "missingindicator_cost_acceleration",
+            "importance": 0.001831
+          },
+          {
+            "feature": "missingindicator_cost_growth_velocity_6m",
+            "importance": 0.001713
+          },
+          {
+            "feature": "cost_growth_velocity_6m",
+            "importance": 0.001423
+          },
+          {
+            "feature": "cost_growth_velocity_3m",
+            "importance": 0.000344
+          },
+          {
+            "feature": "cost_acceleration",
+            "importance": 0.000265
+          },
+          {
+            "feature": "missingindicator_cost_escalation_percentage",
+            "importance": 0.000157
+          },
+          {
+            "feature": "missingindicator_revised_cost_cr",
+            "importance": 0.000135
+          },
+          {
+            "feature": "missingindicator_agency_average_cost_overrun",
+            "importance": 0.0
+          },
+          {
+            "feature": "missingindicator_sector_cost_overrun_rate",
+            "importance": 0.0
+          },
+          {
+            "feature": "missingindicator_sector_delay_rate",
+            "importance": 0.0
+          },
+          {
+            "feature": "missingindicator_agency_delay_rate",
+            "importance": 0.0
+          },
+          {
+            "feature": "missingindicator_sector_average_cost_overrun",
+            "importance": 0.0
+          },
+          {
+            "feature": "sector_delay_rate",
+            "importance": 0.0
+          },
+          {
+            "feature": "sector_cost_overrun_rate",
+            "importance": 0.0
+          },
+          {
+            "feature": "missingindicator_sector_average_delay",
+            "importance": 0.0
+          },
+          {
+            "feature": "missingindicator_expenditure_ratio",
+            "importance": 0.0
+          },
+          {
+            "feature": "missingindicator_agency_average_delay",
+            "importance": 0.0
+          },
+          {
+            "feature": "missingindicator_agency_cost_overrun_rate",
+            "importance": 0.0
+          }
+        ]
+      },
+      "delay": {
+        "method": "tree_feature_importance",
+        "scope": "global_training_sample",
+        "features": [
+          {
+            "feature": "schedule_slippage_days",
+            "importance": 0.28563
+          },
+          {
+            "feature": "elapsed_duration_days",
+            "importance": 0.24331
+          },
+          {
+            "feature": "duration_ratio",
+            "importance": 0.09948
+          },
+          {
+            "feature": "implementing_agency",
+            "importance": 0.09748
+          },
+          {
+            "feature": "planned_duration_days",
+            "importance": 0.050313
+          },
+          {
+            "feature": "expected_progress_percentage",
+            "importance": 0.044305
+          },
+          {
+            "feature": "sector",
+            "importance": 0.02943
+          },
+          {
+            "feature": "schedule_slippage_ratio",
+            "importance": 0.025165
+          },
+          {
+            "feature": "cost_escalation_percentage",
+            "importance": 0.020829
+          },
+          {
+            "feature": "expenditure_ratio",
+            "importance": 0.016785
+          },
+          {
+            "feature": "project_size_category",
+            "importance": 0.011438
+          },
+          {
+            "feature": "approved_cost_cr",
+            "importance": 0.008816
+          },
+          {
+            "feature": "revised_cost_cr",
+            "importance": 0.007882
+          },
+          {
+            "feature": "sector_average_delay",
+            "importance": 0.007689
+          },
+          {
+            "feature": "cumulative_expenditure_cr",
+            "importance": 0.005791
+          },
+          {
+            "feature": "missingindicator_duration_ratio",
+            "importance": 0.005144
+          },
+          {
+            "feature": "agency_average_delay",
+            "importance": 0.005022
+          },
+          {
+            "feature": "agency_delay_rate",
+            "importance": 0.00491
+          },
+          {
+            "feature": "missingindicator_planned_duration_days",
+            "importance": 0.004577
+          },
+          {
+            "feature": "agency_average_cost_overrun",
+            "importance": 0.0043
+          },
+          {
+            "feature": "sector_average_cost_overrun",
+            "importance": 0.003878
+          },
+          {
+            "feature": "agency_cost_overrun_rate",
+            "importance": 0.003807
+          },
+          {
+            "feature": "missingindicator_schedule_slippage_ratio",
+            "importance": 0.003668
+          },
+          {
+            "feature": "missingindicator_schedule_slippage_days",
+            "importance": 0.003569
+          },
+          {
+            "feature": "missingindicator_expected_progress_percentage",
+            "importance": 0.003312
+          },
+          {
+            "feature": "missingindicator_cost_growth_velocity_3m",
+            "importance": 0.001
+          },
+          {
+            "feature": "missingindicator_cost_growth_velocity_6m",
+            "importance": 0.001
+          },
+          {
+            "feature": "missingindicator_cost_acceleration",
+            "importance": 0.000941
+          },
+          {
+            "feature": "cost_growth_velocity_6m",
+            "importance": 0.000271
+          },
+          {
+            "feature": "missingindicator_cost_escalation_percentage",
+            "importance": 8.3e-05
+          },
+          {
+            "feature": "missingindicator_revised_cost_cr",
+            "importance": 6e-05
+          },
+          {
+            "feature": "cost_acceleration",
+            "importance": 5.7e-05
+          },
+          {
+            "feature": "cost_growth_velocity_3m",
+            "importance": 5.1e-05
+          },
+          {
+            "feature": "missingindicator_agency_delay_rate",
+            "importance": 2e-06
+          },
+          {
+            "feature": "missingindicator_sector_average_cost_overrun",
+            "importance": 1e-06
+          },
+          {
+            "feature": "missingindicator_agency_average_delay",
+            "importance": 1e-06
+          },
+          {
+            "feature": "missingindicator_agency_cost_overrun_rate",
+            "importance": 1e-06
+          },
+          {
+            "feature": "missingindicator_sector_delay_rate",
+            "importance": 1e-06
+          },
+          {
+            "feature": "missingindicator_agency_average_cost_overrun",
+            "importance": 1e-06
+          },
+          {
+            "feature": "missingindicator_sector_average_delay",
+            "importance": 0.0
+          },
+          {
+            "feature": "sector_delay_rate",
+            "importance": 0.0
+          },
+          {
+            "feature": "sector_cost_overrun_rate",
+            "importance": 0.0
+          },
+          {
+            "feature": "missingindicator_expenditure_ratio",
+            "importance": 0.0
+          },
+          {
+            "feature": "missingindicator_sector_cost_overrun_rate",
+            "importance": 0.0
+          }
+        ]
+      }
+    }
+  },
+  "model_b": {
+    "label": "2001_2021",
+    "metadata": {
+      "run_id": "c098e1fc1c094a418b7dee9536aa6cf5",
+      "source_commit": "be2e829fff1011b03f3ffadf74279d40405cec86",
+      "dataset_fingerprint": "90e17c0ae701474f6fc105b152e5db3a4cb32eecb927951a339c87cfe598228e",
+      "training_fingerprint": "639e8d0301b5074eedb136c2d67b66c8d23ade25f2078ecc7285261ac64222a5",
+      "common_test_fingerprint": "f2caf416943035651051d0fe86106866697df133dff8d0e96eb9e565f9fff893",
+      "feature_schema_fingerprint": "6acf0bc322ddcf3bf1bf75347cd1d6a144e57979f95f8a009633a60cb6ce1fc4",
+      "training_period": [
+        2001,
+        2021
+      ],
+      "test_period": [
+        2022,
+        2025
+      ],
+      "training_project_count": 1578,
+      "training_snapshot_count": 19946,
+      "test_project_count": 728,
+      "test_snapshot_count": 11546,
+      "features_used": [
+        "approved_cost_cr",
+        "sector_average_delay",
+        "sector_average_cost_overrun",
+        "sector",
+        "project_size_category",
+        "cumulative_expenditure_cr",
+        "expenditure_ratio",
+        "schedule_slippage_days",
+        "schedule_slippage_ratio",
+        "elapsed_duration_days",
+        "planned_duration_days",
+        "duration_ratio",
+        "expected_progress_percentage",
+        "revised_cost_cr",
+        "cost_escalation_percentage",
+        "implementing_agency",
+        "cost_growth_velocity_3m",
+        "cost_growth_velocity_6m",
+        "cost_acceleration",
+        "sector_delay_rate",
+        "sector_cost_overrun_rate",
+        "agency_average_delay",
+        "agency_average_cost_overrun",
+        "agency_delay_rate",
+        "agency_cost_overrun_rate"
+      ],
+      "feature_count": 25,
+      "selected_cost_algorithm": "extra_trees",
+      "selected_delay_algorithm": "extra_trees",
+      "risk_algorithm": "random_forest_classifier",
+      "random_seeds": {
+        "cost": 26521,
+        "delay": 26522,
+        "risk": 26523
+      },
+      "sample_weighting_policy": "quarterly last-observation sampling; per-project weights sum exactly to one",
+      "as_of_leakage_policy": "same-snapshot direct features, strictly earlier project trajectories and completion_date < snapshot_date priors",
+      "as_of_invariants": {
+        "training": {
+          "rows_checked": 19946,
+          "post_or_at_completion_rows": 0,
+          "unverified_identity_rows": 0,
+          "passed": true,
+          "rules": [
+            "every supervised snapshot must precede the linked completion date",
+            "every supervised row must have an identity-verified completed outcome",
+            "current snapshot plus strictly earlier snapshots for the same canonical project",
+            "completed projects with completion_date strictly earlier than the current snapshot_date"
+          ]
+        },
+        "test": {
+          "rows_checked": 11546,
+          "post_or_at_completion_rows": 0,
+          "unverified_identity_rows": 0,
+          "passed": true,
+          "rules": [
+            "every supervised snapshot must precede the linked completion date",
+            "every supervised row must have an identity-verified completed outcome",
+            "current snapshot plus strictly earlier snapshots for the same canonical project",
+            "completed projects with completion_date strictly earlier than the current snapshot_date"
+          ]
+        }
+      },
+      "identity_rows": 195934,
+      "internal_algorithm_comparisons": {
+        "cost": [
+          {
+            "algorithm": "lightgbm",
+            "MAE": 35.824,
+            "RMSE": 77.508,
+            "R2": 0.401,
+            "MAPE": 189.212,
+            "rows": 2613,
+            "unique_projects": 154
+          },
+          {
+            "algorithm": "xgboost",
+            "MAE": 34.3,
+            "RMSE": 75.273,
+            "R2": 0.4351,
+            "MAPE": 179.691,
+            "rows": 2613,
+            "unique_projects": 154
+          },
+          {
+            "algorithm": "extra_trees",
+            "MAE": 33.026,
+            "RMSE": 74.85,
+            "R2": 0.4414,
+            "MAPE": 154.09,
+            "rows": 2613,
+            "unique_projects": 154
+          }
+        ],
+        "delay": [
+          {
+            "algorithm": "lightgbm",
+            "MAE": 510.376,
+            "RMSE": 798.585,
+            "R2": 0.5501,
+            "MAPE": 46.21,
+            "rows": 2613,
+            "unique_projects": 154
+          },
+          {
+            "algorithm": "xgboost",
+            "MAE": 502.34,
+            "RMSE": 798.952,
+            "R2": 0.5497,
+            "MAPE": 47.413,
+            "rows": 2613,
+            "unique_projects": 154
+          },
+          {
+            "algorithm": "extra_trees",
+            "MAE": 498.766,
+            "RMSE": 776.453,
+            "R2": 0.5747,
+            "MAPE": 51.822,
+            "rows": 2613,
+            "unique_projects": 154
+          }
+        ]
+      },
+      "created_at": "2026-08-26T06:56:32.957735+00:00"
+    },
+    "lifecycle_metrics": {
+      "cost": {
+        "MAE": 27.625,
+        "RMSE": 59.974,
+        "R2": 0.3722,
+        "MAPE": 146.639,
+        "rows": 11546,
+        "unique_projects": 728
+      },
+      "delay": {
+        "MAE": 541.159,
+        "RMSE": 749.874,
+        "R2": 0.4907,
+        "MAPE": 65.28,
+        "rows": 11546,
+        "unique_projects": 728
+      },
+      "risk": {
+        "accuracy": 0.5971,
+        "macro_precision": 0.426,
+        "macro_recall": 0.4868,
+        "macro_f1": 0.4419,
+        "confusion_matrix": [
+          [
+            29.5116,
+            4.5528,
+            10.8581,
+            3.9817
+          ],
+          [
+            11.5065,
+            27.5167,
+            18.3143,
+            11.9958
+          ],
+          [
+            10.8012,
+            32.2414,
+            26.4893,
+            36.689
+          ],
+          [
+            21.2534,
+            64.9375,
+            66.1542,
+            351.1965
+          ]
+        ],
+        "labels": [
+          "LOW",
+          "MEDIUM",
+          "HIGH",
+          "CRITICAL"
+        ]
+      }
+    },
+    "lifecycle_stage_metrics": {
+      "early": {
+        "available": true,
+        "cost": {
+          "MAE": 36.001,
+          "RMSE": 48.481,
+          "R2": -0.2036,
+          "MAPE": 186.527,
+          "rows": 197,
+          "unique_projects": 102
+        },
+        "delay": {
+          "MAE": 527.212,
+          "RMSE": 773.215,
+          "R2": 0.1168,
+          "MAPE": 67.938,
+          "rows": 197,
+          "unique_projects": 102
+        },
+        "risk": {
+          "accuracy": 0.2373,
+          "macro_precision": 0.3446,
+          "macro_recall": 0.2349,
+          "macro_f1": 0.1369,
+          "confusion_matrix": [
+            [
+              2.5703,
+              0.5397,
+              0.0,
+              0.0
+            ],
+            [
+              1.3551,
+              0.1818,
+              0.1429,
+              0.0
+            ],
+            [
+              1.3222,
+              1.1736,
+              0.0,
+              0.0
+            ],
+            [
+              2.6027,
+              1.6712,
+              0.1032,
+              0.0208
+            ]
+          ],
+          "labels": [
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "CRITICAL"
+          ]
+        }
+      },
+      "mid": {
+        "available": true,
+        "cost": {
+          "MAE": 31.354,
+          "RMSE": 46.767,
+          "R2": -0.0497,
+          "MAPE": 217.537,
+          "rows": 726,
+          "unique_projects": 260
+        },
+        "delay": {
+          "MAE": 549.337,
+          "RMSE": 750.034,
+          "R2": 0.0917,
+          "MAPE": 107.515,
+          "rows": 726,
+          "unique_projects": 260
+        },
+        "risk": {
+          "accuracy": 0.3507,
+          "macro_precision": 0.2292,
+          "macro_recall": 0.2742,
+          "macro_f1": 0.2055,
+          "confusion_matrix": [
+            [
+              16.2756,
+              1.4242,
+              3.6303,
+              0.6286
+            ],
+            [
+              2.0874,
+              1.2237,
+              0.2193,
+              0.4762
+            ],
+            [
+              4.4532,
+              3.8875,
+              0.2338,
+              0.0
+            ],
+            [
+              8.6038,
+              7.6375,
+              0.5014,
+              0.391
+            ]
+          ],
+          "labels": [
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "CRITICAL"
+          ]
+        }
+      },
+      "late": {
+        "available": true,
+        "cost": {
+          "MAE": 32.056,
+          "RMSE": 87.682,
+          "R2": 0.0259,
+          "MAPE": 183.164,
+          "rows": 1204,
+          "unique_projects": 389
+        },
+        "delay": {
+          "MAE": 548.622,
+          "RMSE": 781.216,
+          "R2": 0.0015,
+          "MAPE": 114.865,
+          "rows": 1204,
+          "unique_projects": 389
+        },
+        "risk": {
+          "accuracy": 0.2039,
+          "macro_precision": 0.2811,
+          "macro_recall": 0.2597,
+          "macro_f1": 0.2027,
+          "confusion_matrix": [
+            [
+              7.3673,
+              0.7768,
+              4.8605,
+              0.9989
+            ],
+            [
+              5.8005,
+              3.2711,
+              1.6708,
+              0.6429
+            ],
+            [
+              3.962,
+              7.7487,
+              2.0194,
+              0.4934
+            ],
+            [
+              8.0061,
+              19.9241,
+              6.9152,
+              3.1732
+            ]
+          ],
+          "labels": [
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "CRITICAL"
+          ]
+        }
+      },
+      "very_late": {
+        "available": true,
+        "cost": {
+          "MAE": 23.863,
+          "RMSE": 52.159,
+          "R2": 0.4387,
+          "MAPE": 132.151,
+          "rows": 8547,
+          "unique_projects": 685
+        },
+        "delay": {
+          "MAE": 534.681,
+          "RMSE": 736.191,
+          "R2": 0.5222,
+          "MAPE": 54.206,
+          "rows": 8547,
+          "unique_projects": 685
+        },
+        "risk": {
+          "accuracy": 0.7026,
+          "macro_precision": 0.4488,
+          "macro_recall": 0.4569,
+          "macro_f1": 0.4509,
+          "confusion_matrix": [
+            [
+              3.2984,
+              1.7818,
+              2.0339,
+              2.2027
+            ],
+            [
+              2.2635,
+              15.421,
+              15.6862,
+              10.5435
+            ],
+            [
+              1.0638,
+              11.3307,
+              21.3173,
+              35.7783
+            ],
+            [
+              2.0157,
+              22.0758,
+              51.2618,
+              333.2899
+            ]
+          ],
+          "labels": [
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "CRITICAL"
+          ]
+        }
+      }
+    },
+    "balanced_stage_summary": {
+      "available": true,
+      "policy": "macro-average across lifecycle stages so very-late snapshots cannot dominate the headline diagnostic",
+      "cost_mae": 30.8185,
+      "delay_mae": 539.963,
+      "risk_macro_f1": 0.249,
+      "early_warning": {
+        "early": {
+          "available": true,
+          "cost": {
+            "MAE": 36.001,
+            "RMSE": 48.481,
+            "R2": -0.2036,
+            "MAPE": 186.527,
+            "rows": 197,
+            "unique_projects": 102
+          },
+          "delay": {
+            "MAE": 527.212,
+            "RMSE": 773.215,
+            "R2": 0.1168,
+            "MAPE": 67.938,
+            "rows": 197,
+            "unique_projects": 102
+          },
+          "risk": {
+            "accuracy": 0.2373,
+            "macro_precision": 0.3446,
+            "macro_recall": 0.2349,
+            "macro_f1": 0.1369,
+            "confusion_matrix": [
+              [
+                2.5703,
+                0.5397,
+                0.0,
+                0.0
+              ],
+              [
+                1.3551,
+                0.1818,
+                0.1429,
+                0.0
+              ],
+              [
+                1.3222,
+                1.1736,
+                0.0,
+                0.0
+              ],
+              [
+                2.6027,
+                1.6712,
+                0.1032,
+                0.0208
+              ]
+            ],
+            "labels": [
+              "LOW",
+              "MEDIUM",
+              "HIGH",
+              "CRITICAL"
+            ]
+          }
+        },
+        "mid": {
+          "available": true,
+          "cost": {
+            "MAE": 31.354,
+            "RMSE": 46.767,
+            "R2": -0.0497,
+            "MAPE": 217.537,
+            "rows": 726,
+            "unique_projects": 260
+          },
+          "delay": {
+            "MAE": 549.337,
+            "RMSE": 750.034,
+            "R2": 0.0917,
+            "MAPE": 107.515,
+            "rows": 726,
+            "unique_projects": 260
+          },
+          "risk": {
+            "accuracy": 0.3507,
+            "macro_precision": 0.2292,
+            "macro_recall": 0.2742,
+            "macro_f1": 0.2055,
+            "confusion_matrix": [
+              [
+                16.2756,
+                1.4242,
+                3.6303,
+                0.6286
+              ],
+              [
+                2.0874,
+                1.2237,
+                0.2193,
+                0.4762
+              ],
+              [
+                4.4532,
+                3.8875,
+                0.2338,
+                0.0
+              ],
+              [
+                8.6038,
+                7.6375,
+                0.5014,
+                0.391
+              ]
+            ],
+            "labels": [
+              "LOW",
+              "MEDIUM",
+              "HIGH",
+              "CRITICAL"
+            ]
+          }
+        }
+      }
+    },
+    "feature_importance": {
+      "cost": {
+        "method": "tree_feature_importance",
+        "scope": "global_training_sample",
+        "features": [
+          {
+            "feature": "cost_escalation_percentage",
+            "importance": 0.199539
+          },
+          {
+            "feature": "expenditure_ratio",
+            "importance": 0.187402
+          },
+          {
+            "feature": "implementing_agency",
+            "importance": 0.184769
+          },
+          {
+            "feature": "elapsed_duration_days",
+            "importance": 0.086497
+          },
+          {
+            "feature": "planned_duration_days",
+            "importance": 0.054753
+          },
+          {
+            "feature": "sector",
+            "importance": 0.052587
+          },
+          {
+            "feature": "project_size_category",
+            "importance": 0.030986
+          },
+          {
+            "feature": "approved_cost_cr",
+            "importance": 0.027675
+          },
+          {
+            "feature": "revised_cost_cr",
+            "importance": 0.025276
+          },
+          {
+            "feature": "schedule_slippage_days",
+            "importance": 0.021369
+          },
+          {
+            "feature": "cumulative_expenditure_cr",
+            "importance": 0.020138
+          },
+          {
+            "feature": "expected_progress_percentage",
+            "importance": 0.01409
+          },
+          {
+            "feature": "duration_ratio",
+            "importance": 0.012056
+          },
+          {
+            "feature": "schedule_slippage_ratio",
+            "importance": 0.011968
+          },
+          {
+            "feature": "sector_average_delay",
+            "importance": 0.008695
+          },
+          {
+            "feature": "agency_average_delay",
+            "importance": 0.007659
+          },
+          {
+            "feature": "agency_average_cost_overrun",
+            "importance": 0.00754
+          },
+          {
+            "feature": "agency_delay_rate",
+            "importance": 0.006955
+          },
+          {
+            "feature": "agency_cost_overrun_rate",
+            "importance": 0.006775
+          },
+          {
+            "feature": "sector_average_cost_overrun",
+            "importance": 0.005794
+          },
+          {
+            "feature": "missingindicator_planned_duration_days",
+            "importance": 0.005093
+          },
+          {
+            "feature": "missingindicator_schedule_slippage_days",
+            "importance": 0.003882
+          },
+          {
+            "feature": "missingindicator_duration_ratio",
+            "importance": 0.003769
+          },
+          {
+            "feature": "missingindicator_expected_progress_percentage",
+            "importance": 0.003723
+          },
+          {
+            "feature": "missingindicator_schedule_slippage_ratio",
+            "importance": 0.003413
+          },
+          {
+            "feature": "missingindicator_cost_growth_velocity_3m",
+            "importance": 0.001652
+          },
+          {
+            "feature": "missingindicator_cost_growth_velocity_6m",
+            "importance": 0.00164
+          },
+          {
+            "feature": "missingindicator_cost_acceleration",
+            "importance": 0.001624
+          },
+          {
+            "feature": "cost_growth_velocity_6m",
+            "importance": 0.001308
+          },
+          {
+            "feature": "cost_growth_velocity_3m",
+            "importance": 0.000788
+          },
+          {
+            "feature": "cost_acceleration",
+            "importance": 0.00033
+          },
+          {
+            "feature": "missingindicator_cost_escalation_percentage",
+            "importance": 0.000157
+          },
+          {
+            "feature": "missingindicator_revised_cost_cr",
+            "importance": 9.8e-05
+          },
+          {
+            "feature": "missingindicator_sector_average_delay",
+            "importance": 0.0
+          },
+          {
+            "feature": "missingindicator_agency_average_delay",
+            "importance": 0.0
+          },
+          {
+            "feature": "sector_delay_rate",
+            "importance": 0.0
+          },
+          {
+            "feature": "sector_cost_overrun_rate",
+            "importance": 0.0
+          },
+          {
+            "feature": "missingindicator_sector_average_cost_overrun",
+            "importance": 0.0
+          },
+          {
+            "feature": "missingindicator_expenditure_ratio",
+            "importance": 0.0
+          },
+          {
+            "feature": "missingindicator_sector_delay_rate",
+            "importance": 0.0
+          },
+          {
+            "feature": "missingindicator_sector_cost_overrun_rate",
+            "importance": 0.0
+          },
+          {
+            "feature": "missingindicator_agency_average_cost_overrun",
+            "importance": 0.0
+          },
+          {
+            "feature": "missingindicator_agency_delay_rate",
+            "importance": 0.0
+          },
+          {
+            "feature": "missingindicator_agency_cost_overrun_rate",
+            "importance": 0.0
+          }
+        ]
+      },
+      "delay": {
+        "method": "tree_feature_importance",
+        "scope": "global_training_sample",
+        "features": [
+          {
+            "feature": "schedule_slippage_days",
+            "importance": 0.280678
+          },
+          {
+            "feature": "elapsed_duration_days",
+            "importance": 0.230568
+          },
+          {
+            "feature": "implementing_agency",
+            "importance": 0.0968
+          },
+          {
+            "feature": "duration_ratio",
+            "importance": 0.087015
+          },
+          {
+            "feature": "planned_duration_days",
+            "importance": 0.055923
+          },
+          {
+            "feature": "expected_progress_percentage",
+            "importance": 0.054639
+          },
+          {
+            "feature": "sector",
+            "importance": 0.035084
+          },
+          {
+            "feature": "schedule_slippage_ratio",
+            "importance": 0.023049
+          },
+          {
+            "feature": "cost_escalation_percentage",
+            "importance": 0.02292
+          },
+          {
+            "feature": "expenditure_ratio",
+            "importance": 0.017855
+          },
+          {
+            "feature": "project_size_category",
+            "importance": 0.012128
+          },
+          {
+            "feature": "approved_cost_cr",
+            "importance": 0.011733
+          },
+          {
+            "feature": "revised_cost_cr",
+            "importance": 0.009458
+          },
+          {
+            "feature": "sector_average_delay",
+            "importance": 0.00692
+          },
+          {
+            "feature": "cumulative_expenditure_cr",
+            "importance": 0.006681
+          },
+          {
+            "feature": "agency_average_delay",
+            "importance": 0.005674
+          },
+          {
+            "feature": "agency_delay_rate",
+            "importance": 0.00562
+          },
+          {
+            "feature": "missingindicator_planned_duration_days",
+            "importance": 0.0051
+          },
+          {
+            "feature": "agency_average_cost_overrun",
+            "importance": 0.004661
+          },
+          {
+            "feature": "missingindicator_schedule_slippage_days",
+            "importance": 0.004288
+          },
+          {
+            "feature": "sector_average_cost_overrun",
+            "importance": 0.004202
+          },
+          {
+            "feature": "missingindicator_schedule_slippage_ratio",
+            "importance": 0.004124
+          },
+          {
+            "feature": "agency_cost_overrun_rate",
+            "importance": 0.004045
+          },
+          {
+            "feature": "missingindicator_duration_ratio",
+            "importance": 0.003843
+          },
+          {
+            "feature": "missingindicator_expected_progress_percentage",
+            "importance": 0.003307
+          },
+          {
+            "feature": "missingindicator_cost_growth_velocity_3m",
+            "importance": 0.001078
+          },
+          {
+            "feature": "missingindicator_cost_growth_velocity_6m",
+            "importance": 0.001009
+          },
+          {
+            "feature": "missingindicator_cost_acceleration",
+            "importance": 0.000988
+          },
+          {
+            "feature": "cost_growth_velocity_6m",
+            "importance": 0.0003
+          },
+          {
+            "feature": "cost_acceleration",
+            "importance": 9.9e-05
+          },
+          {
+            "feature": "cost_growth_velocity_3m",
+            "importance": 8.1e-05
+          },
+          {
+            "feature": "missingindicator_cost_escalation_percentage",
+            "importance": 6.2e-05
+          },
+          {
+            "feature": "missingindicator_revised_cost_cr",
+            "importance": 5.7e-05
+          },
+          {
+            "feature": "missingindicator_agency_cost_overrun_rate",
+            "importance": 7e-06
+          },
+          {
+            "feature": "missingindicator_sector_delay_rate",
+            "importance": 1e-06
+          },
+          {
+            "feature": "missingindicator_sector_average_delay",
+            "importance": 1e-06
+          },
+          {
+            "feature": "missingindicator_sector_average_cost_overrun",
+            "importance": 1e-06
+          },
+          {
+            "feature": "missingindicator_agency_average_delay",
+            "importance": 1e-06
+          },
+          {
+            "feature": "missingindicator_agency_delay_rate",
+            "importance": 0.0
+          },
+          {
+            "feature": "sector_delay_rate",
+            "importance": 0.0
+          },
+          {
+            "feature": "sector_cost_overrun_rate",
+            "importance": 0.0
+          },
+          {
+            "feature": "missingindicator_expenditure_ratio",
+            "importance": 0.0
+          },
+          {
+            "feature": "missingindicator_sector_cost_overrun_rate",
+            "importance": 0.0
+          },
+          {
+            "feature": "missingindicator_agency_average_cost_overrun",
+            "importance": 0.0
+          }
+        ]
+      }
+    }
+  },
+  "common_test": {
+    "fingerprint": "f2caf416943035651051d0fe86106866697df133dff8d0e96eb9e565f9fff893",
+    "projects": 728,
+    "snapshots": 11546,
+    "period": [
+      2022,
+      2025
+    ]
+  },
+  "improvements": {
+    "cost_mae": {
+      "absolute": 3.021,
+      "percentage": 9.8577,
+      "winner": "2001_2021"
+    },
+    "delay_mae": {
+      "absolute": 36.765,
+      "percentage": 6.3616,
+      "winner": "2001_2021"
+    },
+    "risk_macro_f1": {
+      "absolute": 0.0026,
+      "percentage": 0.5919,
+      "winner": "2001_2021"
+    },
+    "balanced_cost_mae": {
+      "absolute": 2.9388,
+      "percentage": 8.7057,
+      "winner": "2001_2021"
+    },
+    "balanced_delay_mae": {
+      "absolute": 34.8335,
+      "percentage": 6.0601,
+      "winner": "2001_2021"
+    },
+    "early_cost_mae": {
+      "absolute": 2.074,
+      "percentage": 5.4471,
+      "winner": "2001_2021"
+    },
+    "early_delay_mae": {
+      "absolute": 63.2,
+      "percentage": 10.7044,
+      "winner": "2001_2021"
+    },
+    "mid_cost_mae": {
+      "absolute": 4.883,
+      "percentage": 13.4752,
+      "winner": "2001_2021"
+    },
+    "mid_delay_mae": {
+      "absolute": -12.536,
+      "percentage": -2.3353,
+      "winner": "2001_2019"
+    }
+  },
+  "winner": "2001_2021"
+}

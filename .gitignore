@@ -13,6 +13,9 @@ test-output/
 models/*.joblib
 models/monthly_lifecycle/**/*.pkl
 models/monthly_lifecycle/**/prediction_validation.csv
+# Experiment 5 binary models are reproducible local/CI artifacts; retain its
+# JSON/CSV evidence and human-readable report instead.
+models/experiments/experiment_5_common_holdout/**/*.pkl
 # Reproducible generated dataset outputs
 data/raw/*.csv
 data/processed/*.csv
