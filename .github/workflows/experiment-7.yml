@@ -1,0 +1,25 @@
+name: Experiment 7
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m compileall backend/app/ml/experiments/hierarchical_residual_priors_exp7.py scripts/run_experiment_7.py
+      - run: pytest -q tests/test_experiment_7.py
+      - run: python scripts/run_experiment_7.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: experiment-7-results
+          path: reports/experiments/exp_7/
