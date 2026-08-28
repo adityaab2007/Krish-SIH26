@@ -1,0 +1,37 @@
+name: Experiment 10 — temporal stacking
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'backend/app/ml/experiments/temporal_stacking_exp10.py'
+      - 'scripts/run_experiment_10.py'
+      - 'tests/test_experiment_10.py'
+      - '.github/workflows/experiment-10.yml'
+  workflow_dispatch:
+
+jobs:
+  experiment-10:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q tests/test_experiment_10.py
+      - name: Run Experiment 10 (diagnostic regressions remain green)
+        run: python scripts/run_experiment_10.py > experiment-10-output.json
+      - name: Print summary
+        if: always()
+        run: cat experiment-10-output.json
+      - name: Upload Experiment 10 artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: experiment-10-results
+          path: |
+            reports/experiments/exp_10/
+            reports/experiments/experiment_10_results.md
