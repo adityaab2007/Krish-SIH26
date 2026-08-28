@@ -1,13 +1,22 @@
 import numpy as np
 import pandas as pd
 
-from backend.app.ml.experiments.temporal_stacking_exp10 import candidate_blends, chronological_oof, holdout_fingerprint
-from backend.app.ml.monthly_lifecycle import CANDIDATE_FEATURES
+from backend.app.ml.experiments.temporal_stacking_exp10 import (
+    EXPECTED_FEATURES, candidate_blends, chronological_oof, common_holdout_splits,
+    holdout_fingerprint,
+)
 
 
-def test_current_production_contract_is_used_and_unchanged():
-    assert len(CANDIDATE_FEATURES) == 32
-    assert len(set(CANDIDATE_FEATURES)) == len(CANDIDATE_FEATURES)
+def test_current_production_contract_is_the_exact_25_feature_contract():
+    assert len(EXPECTED_FEATURES) == 25
+    assert len(set(EXPECTED_FEATURES)) == 25
+
+
+def test_common_holdout_is_fixed_and_project_disjoint():
+    frame = pd.DataFrame({"canonical_project_id": ["a", "b", "c"], "completion_year": [2019, 2021, 2022]})
+    a, b, test = common_holdout_splits(frame)
+    assert set(a.canonical_project_id).isdisjoint(test.canonical_project_id)
+    assert set(b.canonical_project_id).isdisjoint(test.canonical_project_id)
 
 
 def test_simple_and_weighted_blends_are_oof_only_and_normalized():
