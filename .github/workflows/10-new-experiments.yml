@@ -1,0 +1,28 @@
+name: Exp72-81 scientific batch
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [10-new-experiments]
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run isolated experiments and invariants
+        env:
+          PYTHONPATH: .
+        run: python scripts/run_exp72_81_batch.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exp72-81-evidence
+          path: models/monthly_lifecycle/experiments/exp72_81_batch
+      # A scientifically worse challenger is evidence, not an execution error.
