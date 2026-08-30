@@ -89,7 +89,8 @@ def _result(exp, target, window, train, test, base, pred, details=None):
     b=score(test[TARGETS[target]],base,test); e=score(test[TARGETS[target]],pred,test)
     l=ledger(test,base,pred)
     stats=paired_bootstrap(pd.DataFrame({"canonical_project_id":l.canonical_project_id,"actual_cost_overrun_percentage":l.actual_cost_overrun_percentage,"actual_delay_days":l.actual_delay_days,"baseline":l.baseline,"challenger":l.challenger}), pd.DataFrame({"canonical_project_id":l.canonical_project_id,"actual_cost_overrun_percentage":l.actual_cost_overrun_percentage,"actual_delay_days":l.actual_delay_days,"baseline":l.baseline,"challenger":l.challenger}),target)
-    return {"experiment":exp,"target":target,"window":window.label,"base_mae":b,"experiment_mae":e,"improvement_pct":(b-e)/b*100 if b else 0,"projects":int(test.canonical_project_id.nunique()),"snapshots":int(len(test)),"feature_count":25,"bootstrap":stats,"details":details or {}}
+    details = details or {}
+    return {"experiment":exp,"target":target,"window":window.label,"base_mae":b,"experiment_mae":e,"improvement_pct":(b-e)/b*100 if b else 0,"projects":int(test.canonical_project_id.nunique()),"snapshots":int(len(test)),"feature_count":int(details.get("feature_count", len(details.get("selected", CANONICAL_25)))),"bootstrap":stats,"details":details}
 
 def run_window(data, window):
     train,test=split(data,window); print(f"{window.label}: train projects={train.canonical_project_id.nunique()} snapshots={len(train)}; holdout projects={test.canonical_project_id.nunique()} snapshots={len(test)}")

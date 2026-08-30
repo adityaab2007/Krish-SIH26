@@ -76,8 +76,8 @@ def prepare() -> pd.DataFrame:
     return data.copy()
 
 def split(data: pd.DataFrame, window: Window) -> tuple[pd.DataFrame, pd.DataFrame]:
-    train = data[data.completion_year.between(2001, window.train_end)].copy()
-    test = data[data.completion_year.between(window.test_start, window.test_end)].copy()
+    train = data[data.completion_year.between(2001, window.train_end)].copy().reset_index(drop=True)
+    test = data[data.completion_year.between(window.test_start, window.test_end)].copy().reset_index(drop=True)
     overlap = set(train.canonical_project_id) & set(test.canonical_project_id)
     if overlap: raise AssertionError("project identities cross temporal boundary")
     if train.empty or test.empty: raise ValueError(f"empty cohort for {window.label}")
